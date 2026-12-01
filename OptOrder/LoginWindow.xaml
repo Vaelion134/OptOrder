@@ -1,0 +1,21 @@
+﻿<Window x:Class="OptOrder.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OptOrder"
+        mc:Ignorable="d"
+        Title="Вход" Height="450" Width="800">
+    <Grid>
+        <Border Width="500" VerticalAlignment="Center" Background="#FFF2F3F3" CornerRadius="12">
+            <StackPanel>
+                <TextBlock Text="Заказ оптом" FontSize="20" Margin="0,15" HorizontalAlignment="Center"/>
+                <TextBlock Text="Логин" FontSize="15" HorizontalAlignment="Center"/>
+                <TextBox x:Name="Log" HorizontalContentAlignment="Center" Padding="5" Width="300" HorizontalAlignment="Center" />
+                <TextBlock Text="Пароль" FontSize="15" Margin="0,5,0,0" HorizontalAlignment="Center"/>
+                <PasswordBox x:Name="Pass"  HorizontalContentAlignment="Center" Padding="5" Width="300" HorizontalAlignment="Center"/>
+                <Button Content="Войти" Padding="5" Width="120" Margin="0,20" BorderBrush="Black" Background="White" Click="Log_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
