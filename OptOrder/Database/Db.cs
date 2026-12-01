@@ -12,7 +12,7 @@ namespace OptOrder
         public static SQLiteConnection Open ()
         {
             string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Database", "optorders.db");
-            var conn = new SQLiteConnection("Data Source" + path + ";Version=3;");
+            var conn = new SQLiteConnection("Data Source=" + path + ";Version=3;");
             conn.Open();
             return conn;
         }

@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Data.SQLite;
 
 namespace OptOrder
 {
@@ -27,15 +28,22 @@ namespace OptOrder
 
         private void Log_Click(object sender, RoutedEventArgs e)
         {
-            if (Log.Text == "admin" && Pass.Password == "123")
+            using (var conn = Db.Open())
+            using (var cmd = new SQLiteCommand("Select PasswordHash, Role FROM Users WHERE Login = @login", conn))
             {
-                new MainWindow().Show();
-                Close();
+                cmd.Parameters.AddWithValue("@login", Log.Text.Trim());
+                using (var reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read() && BCrypt.Net.BCrypt.Verify(Pass.Password, reader.GetString(0)))
+                    {
+                        var main = new MainWindow();
+                        main.Show();
+                        Close();
+                        return;
+                    }
+                }
             }
-            else
-            {
-                MessageBox.Show("Неверный логин или пароль");
-            }
+            MessageBox.Show("Неверный логин или пароль");
         }
     }
 }
