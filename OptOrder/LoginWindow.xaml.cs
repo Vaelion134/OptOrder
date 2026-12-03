@@ -36,14 +36,14 @@ namespace OptOrder
                 {
                     if (reader.Read() && BCrypt.Net.BCrypt.Verify(Pass.Password, reader.GetString(0)))
                     {
-                        var main = new MainWindow();
+                        var main = new MainWindow(Log.Text.Trim(), reader.GetString(1));
                         main.Show();
                         Close();
                         return;
                     }
                 }
             }
-            MessageBox.Show("Неверный логин или пароль");
+            MessageBox.Show("Неверный логин или пароль"); 
         }
     }
 }

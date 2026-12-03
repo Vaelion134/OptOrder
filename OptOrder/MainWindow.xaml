@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:OptOrder"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="450" Width="800"
+        WindowState="Maximized">
     <Grid Background="#FFE6ECF1">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"></RowDefinition>
@@ -18,39 +19,62 @@
         </DockPanel>
 
         <TabControl Grid.Row="1" Margin="10,0,10,10">
-            <TabItem Header="Каталог">
+            <TabItem Header="Каталог" Width="100">
                 <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="132*"/>
+                        <ColumnDefinition Width="141*"/>
+                        <ColumnDefinition Width="485*"/>
+                    </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"></RowDefinition>
                         <RowDefinition Height="*"></RowDefinition>
                         <RowDefinition Height="Auto"></RowDefinition>
                     </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8" Grid.ColumnSpan="3">
                         <TextBlock Text="Поиск" VerticalAlignment="Center"/>
                         <TextBox x:Name="SerchBox" Width="220" Margin="6,0,16,0" Padding="5"/>
                         <ComboBox x:Name="CategoryBox" Width="170"/>
                     </StackPanel>
-                    <DataGrid x:Name="ProductsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                    <DataGrid x:Name="ProductsGrid" GridLinesVisibility="Horizontal" Grid.Row="1" AutoGenerateColumns="False" FontSize="14" IsReadOnly="True" CanUserAddRows="False" Grid.ColumnSpan="3">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Артикул" Width="90"/>
-                            <DataGridTextColumn Header="Наименование" Width="*"/>
-                            <DataGridTextColumn Header="Категория" Width="110"/>
-                            <DataGridTextColumn Header="Мелкий опт" Width="110"/>
-                            <DataGridTextColumn Header="Крупный опт" Width="110"/>
-                            <DataGridTextColumn Header="Склад" Width="70"/>
+                            <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="90"/>
+                            <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="120"/>
+                            <DataGridTextColumn Header="Мелкий опт" Binding="{Binding SmallOptPrice}" Width="110">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextAlignment" Value="Center"></Setter>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Крупный опт" Binding="{Binding BigOptPrice}" Width="110">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextAlignment" Value="Center"></Setter>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                             </DataGridTextColumn>
+                            <DataGridTextColumn Header="Склад" Binding="{Binding StockQty}" Width="70">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextAlignment" Value="Center"></Setter>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <TextBlock x:Name="CountText" Grid.Row="2" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="CountText" Grid.Row="2" Margin="0,8,0,0" Grid.ColumnSpan="3"/>
                 </Grid>
             </TabItem>
-            <TabItem Header="Заказы">
-                
+            <TabItem Header="Заказы" Width="100">
+
             </TabItem>
-            <TabItem Header="Клиенты" x:Name="ClientsTab">
-                
+            <TabItem Header="Клиенты" x:Name="ClientsTab" Width="100">
+
             </TabItem>
-            <TabItem Header="Пользователи" x:Name="UsersTab"></TabItem>
+            <TabItem Header="Пользователи" x:Name="UsersTab" Width="100"></TabItem>
         </TabControl>
     </Grid>
 </Window>

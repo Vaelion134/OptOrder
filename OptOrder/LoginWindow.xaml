@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:OptOrder"
         mc:Ignorable="d"
-        Title="Вход" Height="450" Width="800">
+        Title="Вход" Height="450" Width="800"
+        WindowState="Maximized">
     <Grid>
         <Border Width="500" VerticalAlignment="Center" Background="#FFF2F3F3" CornerRadius="12">
             <StackPanel>
