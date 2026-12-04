@@ -34,7 +34,7 @@
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8" Grid.ColumnSpan="3">
                         <TextBlock Text="Поиск" VerticalAlignment="Center"/>
                         <TextBox x:Name="SerchBox" Width="220" Margin="6,0,16,0" Padding="5"/>
-                        <ComboBox x:Name="CategoryBox" Width="170"/>
+                        <ComboBox x:Name="CategoryBox" SelectionChanged="CategoryBox_SelectionChanged" Width="170"/>
                     </StackPanel>
                     <DataGrid x:Name="ProductsGrid" GridLinesVisibility="Horizontal" Grid.Row="1" AutoGenerateColumns="False" FontSize="14" IsReadOnly="True" CanUserAddRows="False" Grid.ColumnSpan="3">
                         <DataGrid.Columns>

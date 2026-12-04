@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data.SQLite;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -22,6 +23,7 @@ namespace OptOrder
     /// 
     public partial class MainWindow : Window
     {
+        private List<ProductRow> _allProducts = new List<ProductRow>();
         public MainWindow(string login, string role)
         {
             InitializeComponent();
@@ -32,6 +34,7 @@ namespace OptOrder
                 UsersTab.Visibility = Visibility.Collapsed;
             }
             ProducProductsGrid();
+            LoadCategories();
         }
 
         public void ProducProductsGrid()
@@ -39,7 +42,7 @@ namespace OptOrder
             using (var conn = Db.Open())
             using (var cmd = new SQLiteCommand("SELECT Article, p.Name, c.Name, Unit, BuyPrice, StockQty FROM Products p LEFT JOIN Categories c ON p.CategoryId = c.Id", conn))
             {
-                var list = new List<ProductRow>();
+                _allProducts.Clear();
                 using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
@@ -48,7 +51,7 @@ namespace OptOrder
                         decimal smallOpt = Math.Round(buyPrice * 1.25m, 2);
                         decimal bigOpt = Math.Round(smallOpt * 0.93m, 2);
 
-                        list.Add(new ProductRow
+                        _allProducts.Add(new ProductRow
                         {
                             Article = reader.GetString(0),
                             Name = reader.GetString(1),
@@ -60,9 +63,27 @@ namespace OptOrder
 
                         });
                     }
-                    ProductsGrid.ItemsSource = list;
-                    CountText.Text = "Товаров: " + list.Count;
+                    ProductsGrid.ItemsSource = _allProducts;
+                    CountText.Text = "Товаров: " + _allProducts.Count;
                 }
+            }
+        }
+
+        public void LoadCategories()
+        {
+            using(var conn = Db.Open())
+            using (var cmd = new SQLiteCommand("SELECT Name FROM Categories", conn))
+            {
+                var list = new List<string> {"Все категории"};
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        list.Add(reader.GetString(0));
+                    }
+                }       
+                CategoryBox.ItemsSource = list;
+                CategoryBox.SelectedIndex = 0;
             }
         }
 
@@ -74,6 +95,21 @@ namespace OptOrder
 
         }
 
-        
+        private void CategoryBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            string selected = CategoryBox.SelectedItem as string;
+            if (selected == null) return;
+            if (selected == "Все категории")
+            {
+                ProductsGrid.ItemsSource = _allProducts;
+                CountText.Text = "Товаров: " + _allProducts.Count;
+            }
+            else
+            {
+                var filtered = _allProducts.Where(p => p.Category == selected).ToList();
+                ProductsGrid.ItemsSource = filtered;
+                CountText.Text = "Товаров: " + filtered.Count;
+            }
+        }
     }
 }
