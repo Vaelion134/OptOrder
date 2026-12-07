@@ -33,7 +33,7 @@
                     </Grid.RowDefinitions>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8" Grid.ColumnSpan="3">
                         <TextBlock Text="Поиск" VerticalAlignment="Center"/>
-                        <TextBox x:Name="SerchBox" Width="220" Margin="6,0,16,0" Padding="5"/>
+                        <TextBox x:Name="SerchBox" TextChanged="SerchBox_TextChanged" Width="220" Margin="6,0,16,0" Padding="5"/>
                         <ComboBox x:Name="CategoryBox" SelectionChanged="CategoryBox_SelectionChanged" Width="170"/>
                     </StackPanel>
                     <DataGrid x:Name="ProductsGrid" GridLinesVisibility="Horizontal" Grid.Row="1" AutoGenerateColumns="False" FontSize="14" IsReadOnly="True" CanUserAddRows="False" Grid.ColumnSpan="3">
@@ -54,7 +54,7 @@
                                         <Setter Property="TextAlignment" Value="Center"></Setter>
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
-                             </DataGridTextColumn>
+                            </DataGridTextColumn>
                             <DataGridTextColumn Header="Склад" Binding="{Binding StockQty}" Width="70">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
@@ -69,7 +69,43 @@
                 </Grid>
             </TabItem>
             <TabItem Header="Заказы" Width="100">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal"  Grid.ColumnSpan="2">
+                        <Button Content="Новый заказ" HorizontalAlignment="Left" Width="150" Margin="10" Padding="2" Click="NewOrder_Click" />
+                        <TextBlock x:Name="TexStatys" Visibility="Collapsed" Text="Статус: " HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="StatysBox" Visibility="Collapsed" Margin="20,0" HorizontalAlignment="Right"  Padding="3" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="NewStatysBox" Visibility="Collapsed" Padding="3" HorizontalAlignment="Right" VerticalAlignment="Center"/>
 
+                    </StackPanel>
+                    <DataGrid x:Name="OrdersGrid" SelectionChanged="OrdersGrid_SelectionChanged" Grid.Row="1" Grid.ColumnSpan="2" Margin="10" GridLinesVisibility="Horizontal" IsReadOnly="True" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="*"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate}" Width="120"/>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*"/>
+                            <DataGridTextColumn Header="Менеджер" Binding="{Binding UserLogin}" Width="110"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="80"/>
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding Total}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+               
+                    <DataGrid x:Name="OrderItemsGrid" Visibility="Collapsed" AutoGenerateColumns="False" IsReadOnly="True" Grid.Row="1" Grid.Column="1" Margin="10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Товар" Binding="{Binding }" Width="*"/>
+                            <DataGridTextColumn Header="Кол" Binding="{Binding }" Width="*"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding }" Width="*"/>
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+                </Grid>
             </TabItem>
             <TabItem Header="Клиенты" x:Name="ClientsTab" Width="100">
 

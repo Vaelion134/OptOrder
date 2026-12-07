@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data.SQLite;
 using System.Linq;
@@ -22,8 +23,9 @@ namespace OptOrder
     /// </summary>
     /// 
     public partial class MainWindow : Window
-    {
+    {   
         private List<ProductRow> _allProducts = new List<ProductRow>();
+        private List<OrderRow> _allOrder = new List<OrderRow>();
         public MainWindow(string login, string role)
         {
             InitializeComponent();
@@ -35,6 +37,7 @@ namespace OptOrder
             }
             ProducProductsGrid();
             LoadCategories();
+            OrderGrid();
         }
 
         public void ProducProductsGrid()
@@ -86,6 +89,90 @@ namespace OptOrder
                 CategoryBox.SelectedIndex = 0;
             }
         }
+        private void CategoryBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ApplyFilter();
+        }
+
+       
+        private void SerchBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            ApplyFilter();
+        }
+
+        private void ApplyFilter()
+        {
+            IEnumerable<ProductRow> result = _allProducts;
+            string selected = CategoryBox.SelectedItem as string;
+            string serch = SerchBox.Text.Trim().ToLower();
+            if (selected != null && selected != "Все категории")
+            {
+               result = result.Where(p => p.Category == selected);             
+            }
+            if (!string.IsNullOrEmpty(serch))
+            {
+                result = result.Where(p => p.Name.ToLower().Contains(serch) || p.Article.ToLower().Contains(serch));
+            }
+            var finalList = result.ToList();
+            ProductsGrid.ItemsSource = finalList;
+            CountText.Text = "Товаров: " + finalList.Count;
+
+        }
+
+        public void OrderGrid()
+        {
+            using (var conn = Db.Open())
+            using (var cmd = new SQLiteCommand("SELECT p.Id, p.OrderDate, c.Name, d.Login, p.Status, p.Total FROM Orders p LEFT JOIN Clients c ON p.ClientId = c.Id LEFT JOIN Users d ON p.UserId = d.Id", conn))
+            {
+                _allOrder.Clear();
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        _allOrder.Add(new OrderRow
+                        {
+                            Id = reader.GetInt32(0),
+                            OrderDate = reader.GetString(1),
+                            ClientName = reader.IsDBNull(2) ? "" : reader.GetString(2),
+                            UserLogin = reader.IsDBNull(3) ? "" : reader.GetString(3),
+                            Status = reader.GetString(4),
+                            Total = Convert.ToDecimal(reader.GetValue(5))
+
+                        });
+                    }
+                    OrdersGrid.ItemsSource = _allOrder;
+                }
+            }
+        }
+
+        private void OrdersGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var order = OrdersGrid.SelectedItem;
+            if (order == null) 
+            {
+                OrderItemsGrid.Visibility = Visibility.Collapsed;
+                TexStatys.Visibility = Visibility.Collapsed;
+                StatysBox.Visibility = Visibility.Collapsed;
+                NewStatysBox.Visibility = Visibility.Collapsed;
+                Grid.SetColumnSpan(OrdersGrid,2);
+            }
+            else
+            {
+                Grid.SetColumnSpan(OrdersGrid, 1);
+
+                OrderItemsGrid.Visibility = Visibility.Visible;
+                TexStatys.Visibility = Visibility.Visible;
+                StatysBox.Visibility = Visibility.Visible;
+                NewStatysBox.Visibility = Visibility.Visible;
+            }
+
+        }
+
+        private void NewOrder_Click(object sender, RoutedEventArgs e)
+        {
+            var order = new NewOrderWindow();
+            order.ShowDialog();            
+        }
 
         private void Exit_Click(object sender, RoutedEventArgs e)
         {
@@ -94,22 +181,6 @@ namespace OptOrder
             Close();
 
         }
-
-        private void CategoryBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            string selected = CategoryBox.SelectedItem as string;
-            if (selected == null) return;
-            if (selected == "Все категории")
-            {
-                ProductsGrid.ItemsSource = _allProducts;
-                CountText.Text = "Товаров: " + _allProducts.Count;
-            }
-            else
-            {
-                var filtered = _allProducts.Where(p => p.Category == selected).ToList();
-                ProductsGrid.ItemsSource = filtered;
-                CountText.Text = "Товаров: " + filtered.Count;
-            }
-        }
+       
     }
 }
